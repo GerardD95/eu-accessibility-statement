@@ -77,6 +77,8 @@ if (form) {
     const m = model();
     authFields.hidden = m.country !== 'other';
     issuesStep.hidden = !(m.status === 'partial' || m.status === 'none');
+    const steps = [...form.querySelectorAll(':scope > fieldset.step')].filter((f) => !f.hidden);
+    for (const f of steps) f.querySelector('legend').dataset.total = steps.length;
     state = validate(m);
     const todo = [...state.missing, ...(state.issuesNeeded ? ['issues'] : [])].map((k) => labels[k]);
     needsEl.textContent = todo.length ? `${form.dataset.needs} ${todo.join(', ')}.` : form.dataset.ready;

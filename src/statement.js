@@ -339,12 +339,8 @@ export function buildModel(input, lang) {
     h: t.hService,
     p: [(m.serviceDesc || '').trim() || t.serviceFallback(m), m.service === 'none' ? '' : t.kind[m.service] || t.kind.other].filter(Boolean),
   });
-  sections.push({
-    id: 'how',
-    h: t.hHow,
-    p: [features.length ? t.howIntro : t.noFeat],
-    ul: features.map((f) => t.feat[f]),
-  });
+  if (features.length)
+    sections.push({ id: 'how', h: t.hHow, p: [t.howIntro], ul: features.map((f) => t.feat[f]) });
   sections.push({
     id: 'issues',
     h: t.hIssues,
