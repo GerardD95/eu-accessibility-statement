@@ -1,0 +1,18 @@
+{
+  "name": "eu-accessibility-statement",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Free client-side generator for the EU accessibility statement (NL, DE, EN).",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:cloudflare": "BASE= SITE=https://example.com node build.mjs",
+    "test": "node build.mjs && node --test tests/*.test.mjs",
+    "a11y": "node scripts/check-live.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "playwright-core": "^1.49.0"
+  }
+}
