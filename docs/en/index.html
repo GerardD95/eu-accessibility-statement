@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="de" href="https://gerardd95.github.io/eu-accessibility-statement/de/">
 <link rel="alternate" hreflang="en" href="https://gerardd95.github.io/eu-accessibility-statement/en/">
 <link rel="alternate" hreflang="x-default" href="https://gerardd95.github.io/eu-accessibility-statement/">
-<meta name="theme-color" content="#faf6ec">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Accessibility statement generator | EU">
 <meta property="og:description" content="Free generator for the accessibility statement EU web shops and small businesses need under the European Accessibility Act. Runs in your browser. Output in Dutch, German and English.">
 <meta property="og:type" content="website">
@@ -36,9 +36,17 @@
 <a href="/eu-accessibility-statement/en/applies/">Do I even need one?</a></div>
 <p class="privacy">No account, no tracking, no ads. Everything you type stays in this page.</p>
 <p class="privacy">Draft, not legal advice. You are responsible for making sure it is true for your site.</p>
+<section class="hq" id="hq" hidden aria-labelledby="hq-h" data-none="Not covered as far as we can tell: the law applies to services for consumers. Selling only to businesses or only publishing information is outside it. You can still publish a statement." data-micro="Probably exempt for services: micro-enterprises are excluded from the accessibility duty for services. Confirm your headcount and figures against the definition below." data-covered="Probably covered. You should have your accessibility information published, and your service should meet the standard.">
+<h2 id="hq-h">Do I even need one? Three questions.</h2>
+<fieldset><legend>1. Do consumers buy, book or sign up on your website or app?</legend><label class="choice"><input type="radio" name="h1" value="yes"> <span>Yes</span></label><label class="choice"><input type="radio" name="h1" value="no"> <span>No, only businesses or only information</span></label></fieldset>
+<fieldset><legend>2. Do you have fewer than 10 people?</legend><label class="choice"><input type="radio" name="h2" value="yes"> <span>Yes</span></label><label class="choice"><input type="radio" name="h2" value="no"> <span>No</span></label></fieldset>
+<fieldset><legend>3. Is your yearly turnover or balance sheet total at most € 2 million?</legend><label class="choice"><input type="radio" name="h3" value="yes"> <span>Yes</span></label><label class="choice"><input type="radio" name="h3" value="no"> <span>No</span></label></fieldset>
+<div id="hq-result" class="verdict" role="status" aria-live="polite"></div>
+<p class="hint">Basis: BFSG § 3 (3) and § 2 Nr. 17 (Germany), ACM guidance (Netherlands). Not legal advice. <a href="/eu-accessibility-statement/en/applies/">Details and sources</a></p>
+</section>
 </div>
 <div class="workspace" id="gen-start">
-<form id="gen" novalidate aria-label="Accessibility statement" data-copied="Copied." data-failed="Copy failed. Select the text in the box and copy it by hand.">
+<form id="gen" novalidate aria-label="Accessibility statement" data-copied="Copied." data-failed="Copy failed. Select the text in the box and copy it by hand." data-needs="Still to fill in:" data-ready="Ready to copy." data-labels="{&quot;org&quot;:&quot;business name&quot;,&quot;url&quot;:&quot;website address (starting with https://)&quot;,&quot;email&quot;:&quot;email address&quot;,&quot;issues&quot;:&quot;at least one known problem (you chose “partly” or “not yet”)&quot;}">
 <noscript><p class="answer">This generator needs JavaScript. Nothing is sent to a server.</p></noscript>
 <fieldset class="step"><legend>Who are you?</legend>
 <div class="field"><label for="org">Business name</label><input type="text" id="org" name="org" autocomplete="organization"></div>
@@ -50,15 +58,16 @@
 <div class="field"><label for="serviceDesc">Describe the service in one or two sentences (optional)<span class="hint">For example: “We sell running shoes and let customers book fitting appointments.”</span></label><textarea id="serviceDesc" name="serviceDesc"></textarea></div>
 </fieldset>
 <fieldset class="step"><legend>How accessible is it today?</legend>
-<div class="field"><label for="status-sel">Where does your site stand?<span class="hint">Pick the honest one. “Partly” with a list of known issues is better than an unchecked “fully”.</span></label><select id="status-sel" name="status"><option value="full">It meets the standard (to the best of my knowledge)</option><option value="partial" selected>It partly meets the standard</option><option value="none">It does not meet the standard yet</option><option value="unassessed">I have not checked yet</option></select></div>
-<div class="field"><label for="standard">Standard</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (what the authorities name today)</option><option value="wcag22">EN 301 549 and WCAG 2.2 AA (recommended by ACM for new work)</option></select></div>
+<div class="field"><label for="status-sel">Where does your site stand?<span class="hint">Pick the honest one. “Partly” with a list of known issues is better than an unchecked “fully”.</span></label><select id="status-sel" name="status"><option value="full">It meets the standard (to the best of my knowledge)</option><option value="partial">It partly meets the standard</option><option value="none">It does not meet the standard yet</option><option value="unassessed" selected>I have not checked yet</option></select></div>
+<div class="field"><label for="standard">Standard</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (what the authorities refer to today)</option><option value="wcag22">EN 301 549 and WCAG 2.2 AA (recommended for new work)</option></select></div>
 <div class="field"><label for="method">How did you check?</label><select id="method" name="method"><option value="self" selected>I checked it myself</option><option value="tools">Testing tools plus manual checks</option><option value="audit">An independent party audited it</option></select></div>
 <div class="field"><label for="assessedDate">Date of the check (optional)</label><input type="date" id="assessedDate" name="assessedDate"></div>
 </fieldset>
 <fieldset class="step"><legend>What have you done?</legend>
-<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard" checked> <span>Everything works with a keyboard only</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Screen readers can read the pages</span></label><label class="check"><input type="checkbox" name="features" value="contrast" checked> <span>Text and buttons have enough contrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom" checked> <span>Text can be enlarged to 200%</span></label><label class="check"><input type="checkbox" name="features" value="alt" checked> <span>Informative images have text alternatives</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Videos have captions or a transcript</span></label><label class="check"><input type="checkbox" name="features" value="forms" checked> <span>Form fields have labels and helpful errors</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Login, ordering and paying work without a mouse</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Pages have headings and a clear structure</span></label><label class="check"><input type="checkbox" name="features" value="mobile" checked> <span>Works on phone and tablet</span></label></div>
+<p class="hint">Only tick what you have actually checked. The statement says “we have taken these measures”.</p>
+<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard"> <span>Everything works with a keyboard only</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Screen readers can read the pages</span></label><label class="check"><input type="checkbox" name="features" value="contrast"> <span>Text and buttons have enough contrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom"> <span>Text can be enlarged to 200%</span></label><label class="check"><input type="checkbox" name="features" value="alt"> <span>Informative images have text alternatives</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Videos have captions or a transcript</span></label><label class="check"><input type="checkbox" name="features" value="forms"> <span>Form fields have labels and helpful errors</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Login, ordering and paying work without a mouse</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Pages have headings and a clear structure</span></label><label class="check"><input type="checkbox" name="features" value="mobile"> <span>Works on phone and tablet</span></label></div>
 </fieldset>
-<fieldset class="step"><legend>What does not work yet?</legend>
+<fieldset class="step" id="issues-step" hidden><legend>What does not work yet?</legend>
 <p class="hint">One row per problem. Say what does not work, and what a customer can do instead.</p>
 <div id="issues"></div>
 <button type="button" class="secondary" id="add-issue">Add a problem</button>
@@ -67,19 +76,20 @@
 <div class="field"><label data-for="ia">What can people do instead?</label><input type="text" data-id="ia" name="issueAlt"></div>
 <button type="button" class="link" data-remove>Remove this problem</button></div></template>
 </fieldset>
+<details class="adv"><summary>More options: content the law leaves out, disproportionate burden</summary>
 <fieldset class="step"><legend>Content the law leaves out</legend>
-<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs" checked> <span>PDF and Word files published before 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia" checked> <span>Audio and video published before 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty" checked> <span>Content from third parties you do not control</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archive content not updated since 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online maps (with accessible navigation information)</span></label></div>
+<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs"> <span>PDF and Word files published before 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia"> <span>Audio and video published before 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty"> <span>Content from third parties you do not control</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archive content not updated since 28 June 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online maps (with accessible navigation information)</span></label></div>
 <div class="field"><label for="burden">Relying on “disproportionate burden” for something? Say what (optional)<span class="hint">You must have documented the assessment and notified the authority. Leave empty if not applicable.</span></label><textarea id="burden" name="burden"></textarea></div>
-</fieldset>
+</fieldset></details>
 <fieldset class="step"><legend>How can people reach you?</legend>
 <div class="field"><label for="email">Email for accessibility questions</label><input type="email" id="email" name="email" autocomplete="email"></div>
 <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="field"><label for="address">Postal address (optional)</label><textarea id="address" name="address" autocomplete="street-address"></textarea></div>
 <div class="field"><label for="responseDays">We reply within (working days)</label><input type="number" id="responseDays" name="responseDays" min="1" max="90" value="10" inputmode="numeric"></div>
-<label class="check"><input type="checkbox" name="oral" checked> <span>Offer this statement orally on request (phone or read aloud)</span></label>
+<label class="check"><input type="checkbox" name="oral"> <span>Offer this statement orally on request (phone or read aloud)</span></label>
 </fieldset>
 <fieldset class="step"><legend>Who supervises you?</legend>
-<div class="field"><label for="country">Country of your business</label><select id="country" name="country"><option value="NL">Netherlands (ACM)</option><option value="DE">Germany (MLBF)</option><option value="other" selected>Other EU country</option></select></div>
+<div class="field"><label for="country">Country of your business<span class="hint">Check that this authority is responsible for your service. Look up the competent authority if unsure.</span></label><select id="country" name="country"><option value="NL">Netherlands (ACM)</option><option value="DE">Germany (MLBF)</option><option value="other" selected>Other EU country</option></select></div>
 <div id="authority-fields">
 <div class="field"><label for="authorityName">Name of the supervisory authority<span class="hint">Look up the market surveillance authority for accessibility in your country.</span></label><input type="text" id="authorityName" name="authorityName"></div>
 <div class="field"><label for="authorityUrl">Website of the authority (optional)</label><input type="url" id="authorityUrl" name="authorityUrl" inputmode="url" placeholder="https://"></div>
@@ -89,7 +99,7 @@
 </form>
 <section class="out" aria-labelledby="out-h">
 <h2 id="out-h">Your statement</h2>
-<div class="sheet"><span class="stamp" aria-hidden="true">Draft: check before publishing</span><div id="preview" role="region" aria-label="Preview" tabindex="0"></div></div>
+<p class="needs" id="needs" role="status"></p>
 <div class="bar">
 <button type="button" id="copy-html">Copy HTML</button>
 <button type="button" id="copy-text" class="secondary">Copy text</button>
@@ -97,11 +107,15 @@
 <button type="button" id="dl-text" class="secondary">Download text (.txt)</button>
 </div>
 <p id="status" role="status"></p>
+<div id="next" class="next" hidden><h3>Next step: publish it</h3><p>Put it on its own page, for example /accessibility, and link it from the footer of every page:</p><pre><code>&lt;a href=&quot;/accessibility&quot;&gt;Accessibility statement&lt;/a&gt;</code></pre><button type="button" class="secondary" id="ics" data-title="Review the accessibility statement">Add a yearly review reminder (.ics)</button></div>
+<div class="sheet"><span class="stamp">Draft: check before publishing</span><div id="preview" role="region" aria-label="Preview" tabindex="0"></div></div>
+<p><a href="#gen-start" class="back">Back to the form</a></p>
 <details><summary>HTML code</summary><label class="label" for="html-code">HTML code</label><textarea id="html-code" class="code" readonly></textarea></details>
 <details><summary>Plain text</summary><label class="label" for="text-code">Plain text</label><textarea id="text-code" class="code" readonly></textarea></details>
 <div class="checklist"><h3>Before you publish</h3><p>Publish it where visitors can find it: link it from the footer of every page (and from your terms and conditions).</p><ul><li>Read every sentence. Remove anything that is not true for your site.</li><li>Publish it on a page that itself is accessible.</li><li>Link it from the footer of every page, and offer it by phone or in another format if asked.</li><li>Review it whenever your site changes, and at least once a year.</li></ul></div>
 </section>
 </div>
+<div class="mbar"><a class="button" href="#out-h">View statement</a><span id="needs-m" aria-hidden="true"></span></div>
 </main>
 <script type="module" src="/eu-accessibility-statement/assets/app.js"></script>
 <footer><div class="wrap">

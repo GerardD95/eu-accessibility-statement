@@ -42,11 +42,4 @@ Plain, calm, practical, a little dry. A helpful clerk, not a salesperson and not
 
 ## Design direction
 
-**Not** the portfolio's dark, monospaced, developer-tool look (dark navy, mono type, terminal green/amber). This audience is a shop owner holding a coffee and a form to fill in, so the identity borrows from **official paper forms and municipal notices**: warm paper, ink, a stamp.
-
-- **Palette:** paper `#FAF6EC`, ink `#1B1F1D`, deep civic green `#0E5A44` (primary actions, links), vermilion stamp red `#B3321E` (the single accent: step numbers, "not legal advice" stamp), muted rule lines `#CFC6B0`. All text pairs ≥ 4.5:1; focus rings are a thick 3px ink/yellow double ring.
-- **Type:** serif for headings and the statement preview (system "Iowan Old Style / Charter / Georgia" stack, no web font downloads), humanist sans for UI controls (system-ui). Large base size (18px), generous line height 1.6.
-- **Layout:** left-aligned like a form: numbered sections ("1. Who are you", "2. What does your site do") with ruled lines, boxed fields with visible labels (never placeholder-only), the generated statement shown on a "sheet of paper" with a slight shadow and a rubber-stamp "Draft, check before publishing". Light only by default but honours `prefers-color-scheme: dark` with a dim-paper variant, and `prefers-contrast`/reduced-motion.
-- **Mobile first:** single column, sticky "Copy / Download" bar at the bottom of the preview, 48px touch targets.
-- **Language switch** is a visible three-link group (NL · DE · EN), always in the header, never a dropdown.
-- No stock illustrations, no gradients, no hero image. The document itself is the hero.
+Plain and robust, like the thing it documents. Pure white page, near-black text (#111418), one strong blue (#0B57D0) for actions and links, system sans-serif only, 44px+ targets, a thick ink-and-yellow focus ring. The generated statement is shown as a white document sheet with a small red "draft" badge. Honest defaults: nothing is pre-ticked, and copying is blocked until the required fields are filled. This is deliberately different from the sibling sites (dark/mono, cream/serif).

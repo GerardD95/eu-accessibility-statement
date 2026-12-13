@@ -56,7 +56,7 @@ function head({ lang, key, title, desc, ld }) {
 <link rel="canonical" href="${canonical}">
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/">
-<meta name="theme-color" content="#faf6ec">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:type" content="website">
@@ -127,8 +127,9 @@ function homeBody(lang) {
   const ui = UI[lang];
   const f = ui.f;
   const defCountry = lang === 'nl' ? 'NL' : lang === 'de' ? 'DE' : 'other';
-  const defFeatures = ['keyboard', 'alt', 'contrast', 'zoom', 'forms', 'mobile'];
-  const defEx = ['oldDocs', 'oldMedia', 'thirdParty'];
+  const x = ui.x;
+  const hq = x.hq;
+  const radio = (name, v, label) => `<label class="choice"><input type="radio" name="${name}" value="${v}"> <span>${esc(label)}</span></label>`;
   const langNames = { nl: 'Nederlands', de: 'Deutsch', en: 'English' };
   return `<main id="main" class="wrap">
 <div class="hero">
@@ -138,9 +139,17 @@ function homeBody(lang) {
 <a href="${path(lang, 'applies')}">${esc(ui.checkApplies)}</a></div>
 <p class="privacy">${esc(ui.privacy)}</p>
 <p class="privacy">${esc(ui.notAdvice)}</p>
+<section class="hq" id="hq" hidden aria-labelledby="hq-h" data-none="${esc(QUIZ[lang].none)}" data-micro="${esc(QUIZ[lang].micro)}" data-covered="${esc(QUIZ[lang].covered)}">
+<h2 id="hq-h">${esc(hq.h)}</h2>
+<fieldset><legend>1. ${esc(hq.q1)}</legend>${radio('h1', 'yes', hq.q1y)}${radio('h1', 'no', hq.q1n)}</fieldset>
+<fieldset><legend>2. ${esc(hq.q2)}</legend>${radio('h2', 'yes', hq.y)}${radio('h2', 'no', hq.n)}</fieldset>
+<fieldset><legend>3. ${esc(hq.q3)}</legend>${radio('h3', 'yes', hq.y)}${radio('h3', 'no', hq.n)}</fieldset>
+<div id="hq-result" class="verdict" role="status" aria-live="polite"></div>
+<p class="hint">${esc(hq.src)} <a href="${path(lang, 'applies')}">${esc(hq.more)}</a></p>
+</section>
 </div>
 <div class="workspace" id="gen-start">
-<form id="gen" novalidate aria-label="${esc(ui.short)}" data-copied="${esc(ui.out.copied)}" data-failed="${esc(ui.out.failed)}">
+<form id="gen" novalidate aria-label="${esc(ui.short)}" data-copied="${esc(ui.out.copied)}" data-failed="${esc(ui.out.failed)}" data-needs="${esc(x.needs)}" data-ready="${esc(x.ready)}" data-labels="${esc(JSON.stringify(x.labels))}">
 <noscript><p class="answer">${lang === 'nl' ? 'Deze generator heeft JavaScript nodig. Er wordt niets naar een server gestuurd.' : lang === 'de' ? 'Dieser Generator braucht JavaScript. Es wird nichts an einen Server gesendet.' : 'This generator needs JavaScript. Nothing is sent to a server.'}</p></noscript>
 <fieldset class="step"><legend>${esc(ui.steps.org)}</legend>
 ${field('org', f.org, '<input type="text" id="org" name="org" autocomplete="organization">')}
@@ -152,15 +161,16 @@ ${field('service', f.service, `<select id="service" name="service">${opts(f.serv
 ${field('serviceDesc', f.serviceDesc, '<textarea id="serviceDesc" name="serviceDesc"></textarea>', f.serviceDescHint)}
 </fieldset>
 <fieldset class="step"><legend>${esc(ui.steps.status)}</legend>
-${field('status', f.status, `<select id="status-sel" name="status">${opts(f.statuses, 'partial')}</select>`, f.statusHint).replace('for="status"', 'for="status-sel"')}
+${field('status', f.status, `<select id="status-sel" name="status">${opts(f.statuses, 'unassessed')}</select>`, f.statusHint).replace('for="status"', 'for="status-sel"')}
 ${field('standard', f.standard, `<select id="standard" name="standard">${opts(f.standards, 'wcag21')}</select>`)}
 ${field('method', f.method, `<select id="method" name="method">${opts(f.methods, 'self')}</select>`)}
 ${field('assessedDate', f.assessedDate, '<input type="date" id="assessedDate" name="assessedDate">')}
 </fieldset>
 <fieldset class="step"><legend>${esc(ui.steps.measures)}</legend>
-<div class="cols">${checks('features', f.features, FEATURES, defFeatures)}</div>
+<p class="hint">${esc(x.measuresHint)}</p>
+<div class="cols">${checks('features', f.features, FEATURES, [])}</div>
 </fieldset>
-<fieldset class="step"><legend>${esc(ui.steps.issues)}</legend>
+<fieldset class="step" id="issues-step" hidden><legend>${esc(ui.steps.issues)}</legend>
 <p class="hint">${esc(f.issuesHint)}</p>
 <div id="issues"></div>
 <button type="button" class="secondary" id="add-issue">${esc(f.addIssue)}</button>
@@ -169,19 +179,20 @@ ${field('assessedDate', f.assessedDate, '<input type="date" id="assessedDate" na
 <div class="field"><label data-for="ia">${esc(f.issueAlt)}</label><input type="text" data-id="ia" name="issueAlt"></div>
 <button type="button" class="link" data-remove>${esc(f.removeIssue)}</button></div></template>
 </fieldset>
+<details class="adv"><summary>${esc(x.adv)}</summary>
 <fieldset class="step"><legend>${esc(ui.steps.exempt)}</legend>
-<div class="cols wide">${checks('exemptions', f.exemptions, EXEMPTIONS, defEx)}</div>
+<div class="cols wide">${checks('exemptions', f.exemptions, EXEMPTIONS, [])}</div>
 ${field('burden', f.burden, '<textarea id="burden" name="burden"></textarea>', f.burdenHint)}
-</fieldset>
+</fieldset></details>
 <fieldset class="step"><legend>${esc(ui.steps.contact)}</legend>
 ${field('email', f.email, '<input type="email" id="email" name="email" autocomplete="email">')}
 ${field('phone', f.phone, '<input type="tel" id="phone" name="phone" autocomplete="tel">')}
 ${field('address', f.address, '<textarea id="address" name="address" autocomplete="street-address"></textarea>')}
 ${field('responseDays', f.responseDays, '<input type="number" id="responseDays" name="responseDays" min="1" max="90" value="10" inputmode="numeric">')}
-<label class="check"><input type="checkbox" name="oral" checked> <span>${esc(f.oral)}</span></label>
+<label class="check"><input type="checkbox" name="oral"> <span>${esc(f.oral)}</span></label>
 </fieldset>
 <fieldset class="step"><legend>${esc(ui.steps.country)}</legend>
-${field('country', f.country, `<select id="country" name="country">${opts(f.countries, defCountry)}</select>`)}
+${field('country', f.country, `<select id="country" name="country">${opts(f.countries, defCountry)}</select>`, x.countryHint)}
 <div id="authority-fields"${defCountry === 'other' ? '' : ' hidden'}>
 ${field('authorityName', f.authorityName, '<input type="text" id="authorityName" name="authorityName">', f.authorityHint)}
 ${field('authorityUrl', f.authorityUrl, '<input type="url" id="authorityUrl" name="authorityUrl" inputmode="url" placeholder="https://">')}
@@ -191,7 +202,7 @@ ${field('date', f.date, '<input type="date" id="date" name="date">')}
 </form>
 <section class="out" aria-labelledby="out-h">
 <h2 id="out-h">${esc(ui.out.title)}</h2>
-<div class="sheet"><span class="stamp" aria-hidden="true">${esc(ui.stamp)}</span><div id="preview" role="region" aria-label="${esc(ui.out.preview)}" tabindex="0"></div></div>
+<p class="needs" id="needs" role="status"></p>
 <div class="bar">
 <button type="button" id="copy-html">${esc(ui.out.copyHtml)}</button>
 <button type="button" id="copy-text" class="secondary">${esc(ui.out.copyText)}</button>
@@ -199,11 +210,15 @@ ${field('date', f.date, '<input type="date" id="date" name="date">')}
 <button type="button" id="dl-text" class="secondary">${esc(ui.out.dlText)}</button>
 </div>
 <p id="status" role="status"></p>
+<div id="next" class="next" hidden><h3>${esc(x.nextTitle)}</h3><p>${esc(x.nextText)}</p><pre><code>${esc(x.snippet)}</code></pre><button type="button" class="secondary" id="ics" data-title="${esc(x.icsTitle)}">${esc(x.review)}</button></div>
+<div class="sheet"><span class="stamp">${esc(ui.stamp)}</span><div id="preview" role="region" aria-label="${esc(ui.out.preview)}" tabindex="0"></div></div>
+<p><a href="#gen-start" class="back">${esc(x.form)}</a></p>
 <details><summary>${esc(ui.out.htmlCode)}</summary><label class="label" for="html-code">${esc(ui.out.htmlCode)}</label><textarea id="html-code" class="code" readonly></textarea></details>
 <details><summary>${esc(ui.out.textCode)}</summary><label class="label" for="text-code">${esc(ui.out.textCode)}</label><textarea id="text-code" class="code" readonly></textarea></details>
 <div class="checklist"><h3>${esc(ui.out.checklist)}</h3><p>${esc(ui.out.placeEx)}</p><ul>${ui.out.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>
 </section>
 </div>
+<div class="mbar"><a class="button" href="#out-h">${esc(x.view)}</a><span id="needs-m" aria-hidden="true"></span></div>
 </main>
 <script type="module" src="${BASE}/assets/app.js"></script>`;
 }
@@ -220,6 +235,7 @@ export function build() {
   copyFileSync(join(ROOT, 'assets/style.css'), join(OUT, 'assets/style.css'));
   copyFileSync(join(ROOT, 'assets/app.js'), join(OUT, 'assets/app.js'));
   copyFileSync(join(ROOT, 'src/statement.js'), join(OUT, 'assets/statement.js'));
+  copyFileSync(join(ROOT, 'assets/root.js'), join(OUT, 'assets/root.js'));
   copyFileSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'assets/favicon.svg'));
 
   for (const lang of LANGS) {
@@ -307,7 +323,7 @@ export function build() {
   // root: language chooser (x-default)
   const items = LANGS.map(
     (l) =>
-      `<a href="${path(l, 'home')}" lang="${l}" hreflang="${l}"><strong>${esc(PAGES[l].langName)}</strong>${esc(UI[l].h1)}</a>`,
+      `<a href="${path(l, 'home')}" lang="${l}" hreflang="${l}"><strong>${esc(PAGES[l].langName)}</strong><span class="t">${esc(UI[l].h1)}</span><span class="privacy">${esc(UI[l].privacy)}</span><span class="go">${esc({ nl: 'Ga verder in het Nederlands', de: 'Weiter auf Deutsch', en: 'Continue in English' }[l])}</span></a>`,
   ).join('');
   const rootDesc = UI.en.metaDesc;
   const rootLd = {
@@ -331,7 +347,7 @@ export function build() {
 <link rel="canonical" href="${ORIGIN}/">
 ${alts}
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/">
-<meta name="theme-color" content="#faf6ec">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="EU accessibility statement generator">
 <meta property="og:description" content="${esc(rootDesc)}">
 <meta property="og:type" content="website">
@@ -343,13 +359,14 @@ ${alts}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wrap"><span class="brand">Accessibility statement <span>· EU</span></span></div></header>
-<main id="main" class="wrap">
+<main id="main" class="wrap root">
 <h1>EU accessibility statement generator</h1>
 <p class="lead">Free, in your browser, no data leaves it. Kies uw taal · Wählen Sie Ihre Sprache · Choose your language.</p>
 <div class="choose">${items}</div>
 <p class="note">Not legal advice. / Geen juridisch advies. / Keine Rechtsberatung.</p>
 </main>
-<footer><div class="wrap"><p><a href="${REPO}" rel="noopener">Source code</a></p></div></footer>
+<footer><div class="wrap"><p>Not legal advice · Geen juridisch advies · Keine Rechtsberatung.</p><p><a href="${REPO}" rel="noopener">Source code</a></p></div></footer>
+<script src="${BASE}/assets/root.js" defer></script>
 </body>
 </html>
 `,

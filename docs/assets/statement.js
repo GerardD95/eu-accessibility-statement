@@ -67,6 +67,8 @@ const T = {
     noFeat: 'We have not yet recorded specific measures.',
     hIssues: 'Parts that are not (fully) accessible',
     noIssues: 'We are not aware of any parts that are not accessible.',
+    issuesPending: 'We have not yet finished assessing our service. A list of known problems will follow in an update of this statement.',
+    ph: { org: '[business name]', email: '[email address]' },
     alt: 'Alternative',
     hExempt: 'Content outside the scope',
     exemptIntro: 'The law does not require the following content to be accessible:',
@@ -139,6 +141,8 @@ const T = {
     noFeat: 'Wij hebben nog geen specifieke maatregelen vastgelegd.',
     hIssues: 'Onderdelen die (nog) niet toegankelijk zijn',
     noIssues: 'Wij zijn niet bekend met onderdelen die niet toegankelijk zijn.',
+    issuesPending: 'Wij zijn nog bezig met het onderzoek naar onze dienst. Een lijst met bekende problemen volgt in een update van deze verklaring.',
+    ph: { org: '[bedrijfsnaam]', email: '[e-mailadres]' },
     alt: 'Alternatief',
     hExempt: 'Inhoud buiten het bereik van de wet',
     exemptIntro: 'De wet verplicht niet om de volgende inhoud toegankelijk te maken:',
@@ -211,6 +215,8 @@ const T = {
     noFeat: 'Konkrete Maßnahmen haben wir noch nicht dokumentiert.',
     hIssues: 'Nicht (vollständig) barrierefreie Bereiche',
     noIssues: 'Uns sind keine nicht barrierefreien Bereiche bekannt.',
+    issuesPending: 'Wir prüfen unsere Dienstleistung noch. Eine Liste bekannter Probleme folgt in einer Aktualisierung dieser Erklärung.',
+    ph: { org: '[Firmenname]', email: '[E-Mail-Adresse]' },
     alt: 'Alternative',
     hExempt: 'Inhalte außerhalb des Anwendungsbereichs',
     exemptIntro: 'Für die folgenden Inhalte schreibt das Gesetz keine Barrierefreiheit vor:',
@@ -274,16 +280,16 @@ export function defaults() {
     contactUrl: '',
     phone: '',
     address: '',
-    status: 'partial',
+    status: 'unassessed',
     standard: 'wcag21',
     method: 'self',
     assessedDate: '',
-    features: ['keyboard', 'alt', 'contrast', 'zoom', 'forms', 'mobile'],
+    features: [],
     issues: [],
-    exemptions: ['oldDocs', 'oldMedia', 'thirdParty'],
+    exemptions: [],
     burden: '',
     responseDays: 10,
-    oral: true,
+    oral: false,
     country: 'NL',
     authorityName: '',
     authorityUrl: '',
@@ -297,12 +303,24 @@ function resolveAuthority(m) {
   return null;
 }
 
+/** What must be filled in before the statement can be published. */
+export function validate(input) {
+  const m = { ...defaults(), ...input };
+  const missing = [];
+  if (!(m.org || '').trim()) missing.push('org');
+  if (!safeUrl((m.url || '').trim())) missing.push('url');
+  if (!(m.email || '').trim()) missing.push('email');
+  const issueCount = (m.issues || []).filter((i) => (i.what || '').trim()).length;
+  const issuesNeeded = (m.status === 'partial' || m.status === 'none') && issueCount === 0;
+  return { missing, issuesNeeded, ok: !missing.length && !issuesNeeded };
+}
+
 /** Returns a structured document: [{h, p:[...], ul:[...], dl:[...]}] */
 export function buildModel(input, lang) {
   const t = T[lang];
   if (!t) throw new Error(`Unsupported language: ${lang}`);
   const m = { ...defaults(), ...input };
-  m.org = (m.org || '').trim() || '[…]';
+  m.org = (m.org || '').trim() || t.ph.org;
   m.url = (m.url || '').trim();
   const stdText = t.std[m.standard] || t.std.wcag21;
   const prepared = fmtDate(m.date, t.locale);
@@ -330,7 +348,7 @@ export function buildModel(input, lang) {
   sections.push({
     id: 'issues',
     h: t.hIssues,
-    p: issues.length ? [] : [t.noIssues],
+    p: issues.length ? [] : [m.status === 'unassessed' ? t.issuesPending : t.noIssues],
     ul: issues.map((i) => ({ text: i.what.trim(), alt: (i.alt || '').trim() })),
     altLabel: t.alt,
   });
@@ -346,6 +364,7 @@ export function buildModel(input, lang) {
   sections.push({ id: 'assess', h: t.hAssess, p: assessP });
   const dl = [];
   if (m.email.trim()) dl.push([t.email, m.email.trim(), `mailto:${m.email.trim()}`]);
+  else dl.push([t.email, t.ph.email, '']);
   if (safeUrl((m.contactUrl || '').trim())) dl.push([t.online, m.contactUrl.trim(), m.contactUrl.trim()]);
   if (m.phone.trim()) dl.push([t.phone, m.phone.trim(), `tel:${m.phone.trim().replace(/[^+\d]/g, '')}`]);
   if (m.address.trim()) dl.push([t.address, m.address.trim(), '']);
@@ -409,7 +428,7 @@ export function renderFullHtml(input, lang) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(d.title)} – ${esc(d.org)}</title>
-<style>body{font:18px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#1b1f1d;background:#fff}a{color:#0e5a44}h1,h2{line-height:1.25}</style>
+<style>body{font:18px/1.6 system-ui,sans-serif;max-width:42rem;margin:2rem auto;padding:0 1rem;color:#111418;background:#fff}a{color:#0b57d0}h1,h2{line-height:1.25}</style>
 </head>
 <body>
 <main>

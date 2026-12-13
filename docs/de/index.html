@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="de" href="https://gerardd95.github.io/eu-accessibility-statement/de/">
 <link rel="alternate" hreflang="en" href="https://gerardd95.github.io/eu-accessibility-statement/en/">
 <link rel="alternate" hreflang="x-default" href="https://gerardd95.github.io/eu-accessibility-statement/">
-<meta name="theme-color" content="#faf6ec">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Erklärung zur Barrierefreiheit erstellen | EU">
 <meta property="og:description" content="Kostenloser Generator für die Barrierefreiheitserklärung, die Online-Shops und kleine Unternehmen nach dem Barrierefreiheitsstärkungsgesetz brauchen. Läuft im Browser. Ausgabe auf Deutsch, Niederländisch und Englisch.">
 <meta property="og:type" content="website">
@@ -36,9 +36,17 @@
 <a href="/eu-accessibility-statement/de/applies/">Brauche ich überhaupt eine?</a></div>
 <p class="privacy">Kein Konto, kein Tracking, keine Werbung. Alles, was Sie eingeben, bleibt auf dieser Seite.</p>
 <p class="privacy">Entwurf, keine Rechtsberatung. Sie müssen selbst sicherstellen, dass er für Ihre Seite stimmt.</p>
+<section class="hq" id="hq" hidden aria-labelledby="hq-h" data-none="Soweit erkennbar nicht erfasst: Das Gesetz gilt für Dienstleistungen für Verbraucher. Reiner Verkauf an Unternehmen oder reine Information liegt außerhalb. Eine Erklärung können Sie trotzdem veröffentlichen." data-micro="Voraussichtlich für Dienstleistungen ausgenommen: Kleinstunternehmen sind von der Barrierefreiheitspflicht für Dienstleistungen ausgenommen. Prüfen Sie Beschäftigtenzahl und Zahlen anhand der Definition unten." data-covered="Voraussichtlich erfasst. Sie sollten Ihre Barrierefreiheitsinformationen veröffentlichen, und Ihre Dienstleistung sollte den Standard erfüllen.">
+<h2 id="hq-h">Brauche ich das überhaupt? Drei Fragen.</h2>
+<fieldset><legend>1. Kaufen, buchen oder registrieren sich Verbraucher über Ihre Website oder App?</legend><label class="choice"><input type="radio" name="h1" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h1" value="no"> <span>Nein, nur Unternehmen oder nur Informationen</span></label></fieldset>
+<fieldset><legend>2. Haben Sie weniger als 10 Beschäftigte?</legend><label class="choice"><input type="radio" name="h2" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h2" value="no"> <span>Nein</span></label></fieldset>
+<fieldset><legend>3. Beträgt Ihr Jahresumsatz oder Ihre Jahresbilanzsumme höchstens 2 Mio. €?</legend><label class="choice"><input type="radio" name="h3" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h3" value="no"> <span>Nein</span></label></fieldset>
+<div id="hq-result" class="verdict" role="status" aria-live="polite"></div>
+<p class="hint">Grundlage: BFSG § 3 Abs. 3 und § 2 Nr. 17, Hinweise der niederländischen ACM. Keine Rechtsberatung. <a href="/eu-accessibility-statement/de/applies/">Details und Quellen</a></p>
+</section>
 </div>
 <div class="workspace" id="gen-start">
-<form id="gen" novalidate aria-label="Barrierefreiheitserklärung" data-copied="Kopiert." data-failed="Kopieren fehlgeschlagen. Markieren Sie den Text im Feld und kopieren Sie ihn von Hand.">
+<form id="gen" novalidate aria-label="Barrierefreiheitserklärung" data-copied="Kopiert." data-failed="Kopieren fehlgeschlagen. Markieren Sie den Text im Feld und kopieren Sie ihn von Hand." data-needs="Noch auszufüllen:" data-ready="Bereit zum Kopieren." data-labels="{&quot;org&quot;:&quot;Firmenname&quot;,&quot;url&quot;:&quot;Website-Adresse (beginnt mit https://)&quot;,&quot;email&quot;:&quot;E-Mail-Adresse&quot;,&quot;issues&quot;:&quot;mindestens ein bekanntes Problem (Sie haben „teilweise“ oder „noch nicht“ gewählt)&quot;}">
 <noscript><p class="answer">Dieser Generator braucht JavaScript. Es wird nichts an einen Server gesendet.</p></noscript>
 <fieldset class="step"><legend>Wer sind Sie?</legend>
 <div class="field"><label for="org">Firmenname</label><input type="text" id="org" name="org" autocomplete="organization"></div>
@@ -50,15 +58,16 @@
 <div class="field"><label for="serviceDesc">Beschreiben Sie die Dienstleistung in ein, zwei Sätzen (optional)<span class="hint">Zum Beispiel: „Wir verkaufen Laufschuhe und bieten Termine zur Anprobe an.“</span></label><textarea id="serviceDesc" name="serviceDesc"></textarea></div>
 </fieldset>
 <fieldset class="step"><legend>Wie barrierefrei ist sie heute?</legend>
-<div class="field"><label for="status-sel">Wo steht Ihre Seite?<span class="hint">Wählen Sie die ehrliche Antwort. „Teilweise“ mit einer Liste bekannter Probleme ist besser als ein ungeprüftes „vollständig“.</span></label><select id="status-sel" name="status"><option value="full">Sie erfüllt den Standard (nach meinem Kenntnisstand)</option><option value="partial" selected>Sie erfüllt den Standard teilweise</option><option value="none">Sie erfüllt den Standard noch nicht</option><option value="unassessed">Ich habe noch nicht geprüft</option></select></div>
-<div class="field"><label for="standard">Standard</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (was die Behörden heute nennen)</option><option value="wcag22">EN 301 549 und WCAG 2.2 AA (von ACM für Neues empfohlen)</option></select></div>
+<div class="field"><label for="status-sel">Wo steht Ihre Seite?<span class="hint">Wählen Sie die ehrliche Antwort. „Teilweise“ mit einer Liste bekannter Probleme ist besser als ein ungeprüftes „vollständig“.</span></label><select id="status-sel" name="status"><option value="full">Sie erfüllt den Standard (nach meinem Kenntnisstand)</option><option value="partial">Sie erfüllt den Standard teilweise</option><option value="none">Sie erfüllt den Standard noch nicht</option><option value="unassessed" selected>Ich habe noch nicht geprüft</option></select></div>
+<div class="field"><label for="standard">Standard</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (was die Behörden heute nennen)</option><option value="wcag22">EN 301 549 und WCAG 2.2 AA (Empfehlung für Neues)</option></select></div>
 <div class="field"><label for="method">Wie haben Sie geprüft?</label><select id="method" name="method"><option value="self" selected>Ich habe selbst geprüft</option><option value="tools">Testwerkzeuge plus manuelle Prüfung</option><option value="audit">Eine unabhängige Stelle hat geprüft</option></select></div>
 <div class="field"><label for="assessedDate">Datum der Prüfung (optional)</label><input type="date" id="assessedDate" name="assessedDate"></div>
 </fieldset>
 <fieldset class="step"><legend>Was haben Sie getan?</legend>
-<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard" checked> <span>Alles funktioniert allein mit der Tastatur</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Screenreader können die Seiten lesen</span></label><label class="check"><input type="checkbox" name="features" value="contrast" checked> <span>Texte und Schaltflächen haben genug Kontrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom" checked> <span>Text lässt sich auf 200 % vergrößern</span></label><label class="check"><input type="checkbox" name="features" value="alt" checked> <span>Informative Bilder haben Textalternativen</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Videos haben Untertitel oder ein Transkript</span></label><label class="check"><input type="checkbox" name="features" value="forms" checked> <span>Formularfelder haben Beschriftungen und hilfreiche Fehlermeldungen</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Anmelden, Bestellen und Bezahlen funktionieren ohne Maus</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Seiten haben Überschriften und eine klare Struktur</span></label><label class="check"><input type="checkbox" name="features" value="mobile" checked> <span>Funktioniert auf Smartphone und Tablet</span></label></div>
+<p class="hint">Kreuzen Sie nur an, was Sie tatsächlich geprüft haben. In der Erklärung steht „wir haben diese Maßnahmen umgesetzt“.</p>
+<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard"> <span>Alles funktioniert allein mit der Tastatur</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Screenreader können die Seiten lesen</span></label><label class="check"><input type="checkbox" name="features" value="contrast"> <span>Texte und Schaltflächen haben genug Kontrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom"> <span>Text lässt sich auf 200 % vergrößern</span></label><label class="check"><input type="checkbox" name="features" value="alt"> <span>Informative Bilder haben Textalternativen</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Videos haben Untertitel oder ein Transkript</span></label><label class="check"><input type="checkbox" name="features" value="forms"> <span>Formularfelder haben Beschriftungen und hilfreiche Fehlermeldungen</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Anmelden, Bestellen und Bezahlen funktionieren ohne Maus</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Seiten haben Überschriften und eine klare Struktur</span></label><label class="check"><input type="checkbox" name="features" value="mobile"> <span>Funktioniert auf Smartphone und Tablet</span></label></div>
 </fieldset>
-<fieldset class="step"><legend>Was funktioniert noch nicht?</legend>
+<fieldset class="step" id="issues-step" hidden><legend>Was funktioniert noch nicht?</legend>
 <p class="hint">Eine Zeile pro Problem. Sagen Sie, was nicht funktioniert und was Kunden stattdessen tun können.</p>
 <div id="issues"></div>
 <button type="button" class="secondary" id="add-issue">Problem hinzufügen</button>
@@ -67,19 +76,20 @@
 <div class="field"><label data-for="ia">Was können Menschen stattdessen tun?</label><input type="text" data-id="ia" name="issueAlt"></div>
 <button type="button" class="link" data-remove>Dieses Problem entfernen</button></div></template>
 </fieldset>
+<details class="adv"><summary>Weitere Optionen: Inhalte außerhalb des Gesetzes, unverhältnismäßige Belastung</summary>
 <fieldset class="step"><legend>Inhalte, die das Gesetz ausnimmt</legend>
-<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs" checked> <span>PDF- und Word-Dateien, veröffentlicht vor dem 28. Juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia" checked> <span>Audio und Video, veröffentlicht vor dem 28. Juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty" checked> <span>Inhalte Dritter, die Sie nicht kontrollieren</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archivinhalte, seit dem 28. Juni 2025 nicht aktualisiert</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online-Karten (mit barrierefreien Navigationsinformationen)</span></label></div>
+<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs"> <span>PDF- und Word-Dateien, veröffentlicht vor dem 28. Juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia"> <span>Audio und Video, veröffentlicht vor dem 28. Juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty"> <span>Inhalte Dritter, die Sie nicht kontrollieren</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archivinhalte, seit dem 28. Juni 2025 nicht aktualisiert</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online-Karten (mit barrierefreien Navigationsinformationen)</span></label></div>
 <div class="field"><label for="burden">Berufen Sie sich bei etwas auf „unverhältnismäßige Belastung“? Wofür (optional)<span class="hint">Sie müssen die Beurteilung dokumentiert und die Behörde informiert haben. Leer lassen, wenn nicht zutreffend.</span></label><textarea id="burden" name="burden"></textarea></div>
-</fieldset>
+</fieldset></details>
 <fieldset class="step"><legend>Wie erreicht man Sie?</legend>
 <div class="field"><label for="email">E-Mail für Fragen zur Barrierefreiheit</label><input type="email" id="email" name="email" autocomplete="email"></div>
 <div class="field"><label for="phone">Telefon (optional)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="field"><label for="address">Anschrift (optional)</label><textarea id="address" name="address" autocomplete="street-address"></textarea></div>
 <div class="field"><label for="responseDays">Wir antworten innerhalb von (Werktagen)</label><input type="number" id="responseDays" name="responseDays" min="1" max="90" value="10" inputmode="numeric"></div>
-<label class="check"><input type="checkbox" name="oral" checked> <span>Diese Erklärung auf Wunsch auch mündlich anbieten (Telefon oder Vorlesen)</span></label>
+<label class="check"><input type="checkbox" name="oral"> <span>Diese Erklärung auf Wunsch auch mündlich anbieten (Telefon oder Vorlesen)</span></label>
 </fieldset>
 <fieldset class="step"><legend>Wer beaufsichtigt Sie?</legend>
-<div class="field"><label for="country">Land Ihres Unternehmens</label><select id="country" name="country"><option value="NL">Niederlande (ACM)</option><option value="DE" selected>Deutschland (MLBF)</option><option value="other">Anderes EU-Land</option></select></div>
+<div class="field"><label for="country">Land Ihres Unternehmens<span class="hint">Prüfen Sie, ob diese Behörde für Ihre Dienstleistung zuständig ist. Suchen Sie im Zweifel die zuständige Behörde heraus.</span></label><select id="country" name="country"><option value="NL">Niederlande (ACM)</option><option value="DE" selected>Deutschland (MLBF)</option><option value="other">Anderes EU-Land</option></select></div>
 <div id="authority-fields" hidden>
 <div class="field"><label for="authorityName">Name der Marktüberwachungsbehörde<span class="hint">Suchen Sie die Marktüberwachungsbehörde für Barrierefreiheit in Ihrem Land.</span></label><input type="text" id="authorityName" name="authorityName"></div>
 <div class="field"><label for="authorityUrl">Website der Behörde (optional)</label><input type="url" id="authorityUrl" name="authorityUrl" inputmode="url" placeholder="https://"></div>
@@ -89,7 +99,7 @@
 </form>
 <section class="out" aria-labelledby="out-h">
 <h2 id="out-h">Ihre Erklärung</h2>
-<div class="sheet"><span class="stamp" aria-hidden="true">Entwurf: vor Veröffentlichung prüfen</span><div id="preview" role="region" aria-label="Vorschau" tabindex="0"></div></div>
+<p class="needs" id="needs" role="status"></p>
 <div class="bar">
 <button type="button" id="copy-html">HTML kopieren</button>
 <button type="button" id="copy-text" class="secondary">Text kopieren</button>
@@ -97,11 +107,15 @@
 <button type="button" id="dl-text" class="secondary">Text herunterladen (.txt)</button>
 </div>
 <p id="status" role="status"></p>
+<div id="next" class="next" hidden><h3>Nächster Schritt: veröffentlichen</h3><p>Legen Sie sie auf eine eigene Seite, zum Beispiel /barrierefreiheit, und verlinken Sie sie im Footer jeder Seite:</p><pre><code>&lt;a href=&quot;/barrierefreiheit&quot;&gt;Erklärung zur Barrierefreiheit&lt;/a&gt;</code></pre><button type="button" class="secondary" id="ics" data-title="Erklärung zur Barrierefreiheit überprüfen">Jährliche Erinnerung zur Überprüfung (.ics)</button></div>
+<div class="sheet"><span class="stamp">Entwurf: vor Veröffentlichung prüfen</span><div id="preview" role="region" aria-label="Vorschau" tabindex="0"></div></div>
+<p><a href="#gen-start" class="back">Zurück zum Formular</a></p>
 <details><summary>HTML-Code</summary><label class="label" for="html-code">HTML-Code</label><textarea id="html-code" class="code" readonly></textarea></details>
 <details><summary>Reiner Text</summary><label class="label" for="text-code">Reiner Text</label><textarea id="text-code" class="code" readonly></textarea></details>
 <div class="checklist"><h3>Vor der Veröffentlichung</h3><p>Veröffentlichen Sie sie dort, wo Besucher sie finden: verlinken Sie sie im Footer jeder Seite (und aus Ihren AGB).</p><ul><li>Lesen Sie jeden Satz. Streichen Sie, was für Ihre Seite nicht stimmt.</li><li>Veröffentlichen Sie sie auf einer Seite, die selbst barrierefrei ist.</li><li>Verlinken Sie sie im Footer jeder Seite und bieten Sie sie auf Wunsch telefonisch oder in anderer Form an.</li><li>Prüfen Sie sie bei jeder Änderung Ihrer Seite erneut, mindestens einmal im Jahr.</li></ul></div>
 </section>
 </div>
+<div class="mbar"><a class="button" href="#out-h">Erklärung ansehen</a><span id="needs-m" aria-hidden="true"></span></div>
 </main>
 <script type="module" src="/eu-accessibility-statement/assets/app.js"></script>
 <footer><div class="wrap">

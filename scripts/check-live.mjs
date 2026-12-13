@@ -63,28 +63,51 @@ for (const [w, h] of [[1280, 900], [360, 740]]) {
   await ctx.close();
 }
 
-// Behaviour: fill the generator and check the preview + keyboard flow
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+// Behaviour: defaults are honest, publishing is gated, output is escaped
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, permissions: ['clipboard-read', 'clipboard-write'] });
 const page = await ctx.newPage();
 await page.goto(`${base}/en/`);
+const checks = [];
+const t = (name, v) => { checks.push(v); if (!v) console.log('   x', name); };
+t('no measure pre-ticked', (await page.locator('input[name="features"]:checked').count()) === 0);
+t('no exemption pre-ticked', (await page.locator('input[name="exemptions"]:checked').count()) === 0);
+t('default status unassessed', (await page.inputValue('#status-sel')) === 'unassessed');
+t('issues hidden when unassessed', !(await page.locator('#issues-step').isVisible()));
+t('copy blocked while empty', (await page.getAttribute('#copy-html', 'aria-disabled')) === 'true');
+t('needs message shown', /business name/.test(await page.textContent('#needs')));
 await page.fill('#org', 'Acme <Shoes> BV');
+await page.fill('#url', 'https://acme.example');
 await page.fill('#email', 'help@acme.example');
+t('ready when filled', (await page.getAttribute('#copy-html', 'aria-disabled')) === 'false');
+await page.selectOption('#status-sel', 'partial');
+t('partial without issue blocks', (await page.getAttribute('#copy-html', 'aria-disabled')) === 'true');
+t('issues step visible', await page.locator('#issues-step').isVisible());
 await page.click('#add-issue');
 await page.fill('[name="issueWhat"]', 'Size chart is an image');
 await page.fill('[name="issueAlt"]', 'Call us');
+t('partial with issue ok', (await page.getAttribute('#copy-html', 'aria-disabled')) === 'false');
 await page.selectOption('#outLang', 'de');
 const txt = await page.inputValue('#text-code');
 const html = await page.inputValue('#html-code');
-const checks = [
-  txt.includes('Acme <Shoes> BV'),
-  html.includes('Acme &lt;Shoes&gt; BV'),
-  txt.includes('ERKLÄRUNG ZUR BARRIEREFREIHEIT'),
-  txt.includes('Size chart is an image'),
-  await page.locator('#authority-fields').isVisible(),
-];
+t('text', txt.includes('Acme <Shoes> BV') && txt.includes('ERKLÄRUNG ZUR BARRIEREFREIHEIT') && txt.includes('Size chart is an image'));
+t('escaped', html.includes('Acme &lt;Shoes&gt; BV'));
+t('no unverified measures claimed', !txt.includes('Maßnahmen umgesetzt'));
+await page.click('#copy-html');
+await page.locator('#next').waitFor({ state: 'visible', timeout: 3000 }).catch(() => {});
+t('next step shown after copy', await page.locator('#next').isVisible());
+await page.goto(`${base}/en/`);
+await page.fill('#org', 'X');
+t('placeholder highlighted', (await page.locator('#preview mark').count()) >= 1);
+t('authority visible for other', await page.locator('#authority-fields').isVisible());
 await page.selectOption('#country', 'NL');
-checks.push(!(await page.locator('#authority-fields').isVisible()));
-console.log(checks.every(Boolean) ? 'ok   generator behaviour' : `FAIL generator behaviour ${checks}`);
+t('authority hidden for NL', !(await page.locator('#authority-fields').isVisible()));
+await page.check('input[name="h1"][value="yes"]');
+await page.check('input[name="h2"][value="yes"]');
+await page.check('input[name="h3"][value="yes"]');
+t('hero quiz micro', /exempt/i.test(await page.textContent('#hq-result')));
+await page.setViewportSize({ width: 360, height: 740 });
+t('mobile bar visible', await page.locator('.mbar').isVisible());
+console.log(checks.every(Boolean) ? 'ok   generator behaviour' : 'FAIL generator behaviour');
 if (!checks.every(Boolean)) failures++;
 await page.goto(`${base}/en/applies/`);
 await page.check('input[name="q1"][value="yes"]');

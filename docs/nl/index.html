@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="de" href="https://gerardd95.github.io/eu-accessibility-statement/de/">
 <link rel="alternate" hreflang="en" href="https://gerardd95.github.io/eu-accessibility-statement/en/">
 <link rel="alternate" hreflang="x-default" href="https://gerardd95.github.io/eu-accessibility-statement/">
-<meta name="theme-color" content="#faf6ec">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:title" content="Toegankelijkheidsverklaring maken | EU">
 <meta property="og:description" content="Gratis generator voor de toegankelijkheidsverklaring die webshops en kleine bedrijven nodig hebben onder de European Accessibility Act. Draait in uw browser. Uitvoer in Nederlands, Duits en Engels.">
 <meta property="og:type" content="website">
@@ -36,9 +36,17 @@
 <a href="/eu-accessibility-statement/nl/applies/">Heb ik er wel een nodig?</a></div>
 <p class="privacy">Geen account, geen tracking, geen advertenties. Alles wat u typt blijft op deze pagina.</p>
 <p class="privacy">Concept, geen juridisch advies. U bent zelf verantwoordelijk dat het klopt voor uw site.</p>
+<section class="hq" id="hq" hidden aria-labelledby="hq-h" data-none="Voor zover wij kunnen zien niet van toepassing: de wet geldt voor diensten aan consumenten. Alleen aan bedrijven verkopen of alleen informatie geven valt erbuiten. U kunt toch een verklaring publiceren." data-micro="Waarschijnlijk uitgezonderd voor diensten: micro-ondernemingen zijn uitgezonderd van de toegankelijkheidsplicht voor diensten. Controleer uw aantal medewerkers en cijfers aan de definitie hieronder." data-covered="Waarschijnlijk wel van toepassing. U hoort uw toegankelijkheidsinformatie te publiceren en uw dienst hoort aan de norm te voldoen.">
+<h2 id="hq-h">Heb ik er wel een nodig? Drie vragen.</h2>
+<fieldset><legend>1. Kopen, boeken of melden consumenten zich aan via uw website of app?</legend><label class="choice"><input type="radio" name="h1" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h1" value="no"> <span>Nee, alleen bedrijven of alleen informatie</span></label></fieldset>
+<fieldset><legend>2. Werken er bij u minder dan 10 mensen?</legend><label class="choice"><input type="radio" name="h2" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h2" value="no"> <span>Nee</span></label></fieldset>
+<fieldset><legend>3. Is uw jaaromzet of balanstotaal ten hoogste € 2 miljoen?</legend><label class="choice"><input type="radio" name="h3" value="yes"> <span>Ja</span></label><label class="choice"><input type="radio" name="h3" value="no"> <span>Nee</span></label></fieldset>
+<div id="hq-result" class="verdict" role="status" aria-live="polite"></div>
+<p class="hint">Grondslag: BFSG § 3 lid 3 en § 2 nr. 17 (Duitsland), uitleg van de ACM (Nederland). Geen juridisch advies. <a href="/eu-accessibility-statement/nl/applies/">Uitleg en bronnen</a></p>
+</section>
 </div>
 <div class="workspace" id="gen-start">
-<form id="gen" novalidate aria-label="Toegankelijkheidsverklaring" data-copied="Gekopieerd." data-failed="Kopiëren mislukt. Selecteer de tekst in het vak en kopieer hem met de hand.">
+<form id="gen" novalidate aria-label="Toegankelijkheidsverklaring" data-copied="Gekopieerd." data-failed="Kopiëren mislukt. Selecteer de tekst in het vak en kopieer hem met de hand." data-needs="Nog in te vullen:" data-ready="Klaar om te kopiëren." data-labels="{&quot;org&quot;:&quot;bedrijfsnaam&quot;,&quot;url&quot;:&quot;websiteadres (begint met https://)&quot;,&quot;email&quot;:&quot;e-mailadres&quot;,&quot;issues&quot;:&quot;minstens één bekend probleem (u koos “gedeeltelijk” of “nog niet”)&quot;}">
 <noscript><p class="answer">Deze generator heeft JavaScript nodig. Er wordt niets naar een server gestuurd.</p></noscript>
 <fieldset class="step"><legend>Wie bent u?</legend>
 <div class="field"><label for="org">Bedrijfsnaam</label><input type="text" id="org" name="org" autocomplete="organization"></div>
@@ -50,16 +58,17 @@
 <div class="field"><label for="serviceDesc">Beschrijf de dienst in een of twee zinnen (optioneel)<span class="hint">Bijvoorbeeld: “Wij verkopen hardloopschoenen en klanten kunnen een pasafspraak boeken.”</span></label><textarea id="serviceDesc" name="serviceDesc"></textarea></div>
 </fieldset>
 <fieldset class="step"><legend>Hoe toegankelijk is hij nu?</legend>
-<div class="field"><label for="status-sel">Hoe staat uw site ervoor?<span class="hint">Kies het eerlijke antwoord. “Gedeeltelijk” met een lijst bekende problemen is beter dan een ongecontroleerd “volledig”.</span></label><select id="status-sel" name="status"><option value="full">Hij voldoet aan de norm (voor zover ik weet)</option><option value="partial" selected>Hij voldoet gedeeltelijk aan de norm</option><option value="none">Hij voldoet nog niet aan de norm</option><option value="unassessed">Ik heb nog niet gecontroleerd</option></select></div>
-<div class="field"><label for="standard">Norm</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (wat de toezichthouder nu noemt)</option><option value="wcag22">EN 301 549 en WCAG 2.2 AA (door ACM aanbevolen voor nieuw werk)</option></select></div>
+<div class="field"><label for="status-sel">Hoe staat uw site ervoor?<span class="hint">Kies het eerlijke antwoord. “Gedeeltelijk” met een lijst bekende problemen is beter dan een ongecontroleerd “volledig”.</span></label><select id="status-sel" name="status"><option value="full">Mijn website voldoet aan de eisen (voor zover ik weet)</option><option value="partial">Mijn website voldoet gedeeltelijk aan de eisen</option><option value="none">Mijn website voldoet nog niet aan de eisen</option><option value="unassessed" selected>Ik heb nog niet gecontroleerd</option></select></div>
+<div class="field"><label for="standard">Standaard</label><select id="standard" name="standard"><option value="wcag21" selected>EN 301 549 / WCAG 2.1 AA (de eis waar de toezichthouder nu naar verwijst)</option><option value="wcag22">EN 301 549 en WCAG 2.2 AA (aanbevolen voor nieuw werk)</option></select></div>
 <div class="field"><label for="method">Hoe heeft u gecontroleerd?</label><select id="method" name="method"><option value="self" selected>Ik heb het zelf gecontroleerd</option><option value="tools">Testtools plus handmatige controle</option><option value="audit">Een onafhankelijke partij heeft het beoordeeld</option></select></div>
 <div class="field"><label for="assessedDate">Datum van de controle (optioneel)</label><input type="date" id="assessedDate" name="assessedDate"></div>
 </fieldset>
 <fieldset class="step"><legend>Wat heeft u gedaan?</legend>
-<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard" checked> <span>Alles werkt met alleen een toetsenbord</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Schermlezers kunnen de pagina’s lezen</span></label><label class="check"><input type="checkbox" name="features" value="contrast" checked> <span>Tekst en knoppen hebben genoeg contrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom" checked> <span>Tekst kan tot 200% vergroot worden</span></label><label class="check"><input type="checkbox" name="features" value="alt" checked> <span>Informatieve afbeeldingen hebben een tekstalternatief</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Video’s hebben ondertiteling of een transcript</span></label><label class="check"><input type="checkbox" name="features" value="forms" checked> <span>Formuliervelden hebben labels en bruikbare foutmeldingen</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Inloggen, bestellen en betalen werkt zonder muis</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Pagina’s hebben koppen en een duidelijke structuur</span></label><label class="check"><input type="checkbox" name="features" value="mobile" checked> <span>Werkt op telefoon en tablet</span></label></div>
+<p class="hint">Vink alleen aan wat u hebt gecontroleerd. In de verklaring staat “wij hebben deze maatregelen genomen”.</p>
+<div class="cols"><label class="check"><input type="checkbox" name="features" value="keyboard"> <span>Alles werkt met alleen een toetsenbord</span></label><label class="check"><input type="checkbox" name="features" value="screenreader"> <span>Schermlezers kunnen de pagina’s lezen</span></label><label class="check"><input type="checkbox" name="features" value="contrast"> <span>Tekst en knoppen hebben genoeg contrast</span></label><label class="check"><input type="checkbox" name="features" value="zoom"> <span>Tekst kan tot 200% vergroot worden</span></label><label class="check"><input type="checkbox" name="features" value="alt"> <span>Informatieve afbeeldingen hebben een tekstalternatief</span></label><label class="check"><input type="checkbox" name="features" value="captions"> <span>Video’s hebben ondertiteling of een transcript</span></label><label class="check"><input type="checkbox" name="features" value="forms"> <span>Formuliervelden hebben labels en bruikbare foutmeldingen</span></label><label class="check"><input type="checkbox" name="features" value="checkout"> <span>Inloggen, bestellen en betalen werkt zonder muis</span></label><label class="check"><input type="checkbox" name="features" value="structure"> <span>Pagina’s hebben koppen en een duidelijke structuur</span></label><label class="check"><input type="checkbox" name="features" value="mobile"> <span>Werkt op telefoon en tablet</span></label></div>
 </fieldset>
-<fieldset class="step"><legend>Wat werkt nog niet?</legend>
-<p class="hint">Eén regel per probleem. Zeg wat niet werkt en wat een klant in plaats daarvan kan doen.</p>
+<fieldset class="step" id="issues-step" hidden><legend>Wat werkt nog niet?</legend>
+<p class="hint">Eén regel per probleem. Licht toe wat niet werkt en wat een klant in plaats daarvan kan doen.</p>
 <div id="issues"></div>
 <button type="button" class="secondary" id="add-issue">Probleem toevoegen</button>
 <template id="issue-tpl"><div class="issue">
@@ -67,19 +76,20 @@
 <div class="field"><label data-for="ia">Wat kunnen mensen in plaats daarvan doen?</label><input type="text" data-id="ia" name="issueAlt"></div>
 <button type="button" class="link" data-remove>Dit probleem verwijderen</button></div></template>
 </fieldset>
+<details class="adv"><summary>Meer opties: inhoud buiten de wet, onevenredige last</summary>
 <fieldset class="step"><legend>Inhoud die de wet buiten beschouwing laat</legend>
-<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs" checked> <span>PDF- en Word-bestanden van vóór 28 juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia" checked> <span>Audio en video van vóór 28 juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty" checked> <span>Inhoud van derden waar u geen controle over heeft</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archiefinhoud die sinds 28 juni 2025 niet is bijgewerkt</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online kaarten (met toegankelijke navigatie-informatie)</span></label></div>
-<div class="field"><label for="burden">Doet u voor iets een beroep op “onevenredige last”? Zeg wat (optioneel)<span class="hint">U moet de beoordeling hebben vastgelegd en de toezichthouder hebben gemeld. Laat leeg als dit niet geldt.</span></label><textarea id="burden" name="burden"></textarea></div>
-</fieldset>
+<div class="cols wide"><label class="check"><input type="checkbox" name="exemptions" value="oldDocs"> <span>PDF- en Word-bestanden van vóór 28 juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="oldMedia"> <span>Audio en video van vóór 28 juni 2025</span></label><label class="check"><input type="checkbox" name="exemptions" value="thirdParty"> <span>Inhoud van derden waar u geen controle over heeft</span></label><label class="check"><input type="checkbox" name="exemptions" value="archive"> <span>Archiefinhoud die sinds 28 juni 2025 niet is bijgewerkt</span></label><label class="check"><input type="checkbox" name="exemptions" value="maps"> <span>Online kaarten (met toegankelijke navigatie-informatie)</span></label></div>
+<div class="field"><label for="burden">Doet u voor iets een beroep op “onevenredige last”? Licht toe (optioneel)<span class="hint">U moet de beoordeling hebben vastgelegd en de toezichthouder hebben gemeld. Laat leeg als dit niet geldt.</span></label><textarea id="burden" name="burden"></textarea></div>
+</fieldset></details>
 <fieldset class="step"><legend>Hoe bereiken mensen u?</legend>
 <div class="field"><label for="email">E-mail voor vragen over toegankelijkheid</label><input type="email" id="email" name="email" autocomplete="email"></div>
 <div class="field"><label for="phone">Telefoon (optioneel)</label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
 <div class="field"><label for="address">Postadres (optioneel)</label><textarea id="address" name="address" autocomplete="street-address"></textarea></div>
 <div class="field"><label for="responseDays">Wij reageren binnen (werkdagen)</label><input type="number" id="responseDays" name="responseDays" min="1" max="90" value="10" inputmode="numeric"></div>
-<label class="check"><input type="checkbox" name="oral" checked> <span>Deze verklaring op verzoek ook mondeling aanbieden (telefoon of voorlezen)</span></label>
+<label class="check"><input type="checkbox" name="oral"> <span>Deze verklaring op verzoek ook mondeling aanbieden (telefoon of voorlezen)</span></label>
 </fieldset>
 <fieldset class="step"><legend>Wie houdt toezicht?</legend>
-<div class="field"><label for="country">Land van uw bedrijf</label><select id="country" name="country"><option value="NL" selected>Nederland (ACM)</option><option value="DE">Duitsland (MLBF)</option><option value="other">Ander EU-land</option></select></div>
+<div class="field"><label for="country">Land van uw bedrijf<span class="hint">Controleer of deze toezichthouder voor uw dienst bevoegd is. Zoek de bevoegde toezichthouder op als u het niet zeker weet.</span></label><select id="country" name="country"><option value="NL" selected>Nederland (ACM)</option><option value="DE">Duitsland (MLBF)</option><option value="other">Ander EU-land</option></select></div>
 <div id="authority-fields" hidden>
 <div class="field"><label for="authorityName">Naam van de toezichthouder<span class="hint">Zoek de markttoezichthouder voor toegankelijkheid in uw land op.</span></label><input type="text" id="authorityName" name="authorityName"></div>
 <div class="field"><label for="authorityUrl">Website van de toezichthouder (optioneel)</label><input type="url" id="authorityUrl" name="authorityUrl" inputmode="url" placeholder="https://"></div>
@@ -89,7 +99,7 @@
 </form>
 <section class="out" aria-labelledby="out-h">
 <h2 id="out-h">Uw verklaring</h2>
-<div class="sheet"><span class="stamp" aria-hidden="true">Concept: controleer voor publicatie</span><div id="preview" role="region" aria-label="Voorbeeld" tabindex="0"></div></div>
+<p class="needs" id="needs" role="status"></p>
 <div class="bar">
 <button type="button" id="copy-html">HTML kopiëren</button>
 <button type="button" id="copy-text" class="secondary">Tekst kopiëren</button>
@@ -97,11 +107,15 @@
 <button type="button" id="dl-text" class="secondary">Tekst downloaden (.txt)</button>
 </div>
 <p id="status" role="status"></p>
+<div id="next" class="next" hidden><h3>Volgende stap: publiceren</h3><p>Zet hem op een eigen pagina, bijvoorbeeld /toegankelijkheid, en link ernaar in de footer van elke pagina:</p><pre><code>&lt;a href=&quot;/toegankelijkheid&quot;&gt;Toegankelijkheidsverklaring&lt;/a&gt;</code></pre><button type="button" class="secondary" id="ics" data-title="Toegankelijkheidsverklaring herzien">Jaarlijkse herinnering om te herzien (.ics)</button></div>
+<div class="sheet"><span class="stamp">Concept: controleer voor publicatie</span><div id="preview" role="region" aria-label="Voorbeeld" tabindex="0"></div></div>
+<p><a href="#gen-start" class="back">Terug naar het formulier</a></p>
 <details><summary>HTML-code</summary><label class="label" for="html-code">HTML-code</label><textarea id="html-code" class="code" readonly></textarea></details>
 <details><summary>Platte tekst</summary><label class="label" for="text-code">Platte tekst</label><textarea id="text-code" class="code" readonly></textarea></details>
 <div class="checklist"><h3>Voor u publiceert</h3><p>Zet hem waar bezoekers hem vinden: link ernaar in de footer van elke pagina (en vanuit uw algemene voorwaarden).</p><ul><li>Lees elke zin. Haal weg wat niet klopt voor uw site.</li><li>Publiceer hem op een pagina die zelf toegankelijk is.</li><li>Link ernaar in de footer van elke pagina en bied hem op verzoek telefonisch of in een andere vorm aan.</li><li>Bekijk hem opnieuw bij elke wijziging van uw site, en minstens een keer per jaar.</li></ul></div>
 </section>
 </div>
+<div class="mbar"><a class="button" href="#out-h">Bekijk verklaring</a><span id="needs-m" aria-hidden="true"></span></div>
 </main>
 <script type="module" src="/eu-accessibility-statement/assets/app.js"></script>
 <footer><div class="wrap">
