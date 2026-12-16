@@ -7,7 +7,9 @@ export const SOURCES = {
   bfsg2: { label: 'BFSG § 2 (Begriffsbestimmungen)', url: 'https://www.gesetze-im-internet.de/bfsg/__2.html' },
   bfsg3: { label: 'BFSG § 3 (Barrierefreiheit)', url: 'https://www.gesetze-im-internet.de/bfsg/__3.html' },
   bfsg14: { label: 'BFSG § 14 (Pflichten des Dienstleistungserbringers)', url: 'https://www.gesetze-im-internet.de/bfsg/__14.html' },
-  bfsg28: { label: 'BFSG § 28 (Marktüberwachung von Dienstleistungen)', url: 'https://www.gesetze-im-internet.de/bfsg/__28.html' },
+  bfsg16: { label: 'BFSG § 16 (Grundlegende Veränderungen)', url: 'https://www.gesetze-im-internet.de/bfsg/__16.html' },
+  bfsg17: { label: 'BFSG § 17 (Unverhältnismäßige Belastungen)', url: 'https://www.gesetze-im-internet.de/bfsg/__17.html' },
+  bfsgA4: { label: 'BFSG Anlage 4 (Beurteilung der unverhältnismäßigen Belastung)', url: 'https://www.gesetze-im-internet.de/bfsg/anlage_4.html' },
   bfsg38: { label: 'BFSG § 38 (Übergangsbestimmungen)', url: 'https://www.gesetze-im-internet.de/bfsg/__38.html' },
   bfsgA3: { label: 'BFSG Anlage 3 (Informationen über Dienstleistungen)', url: 'https://www.gesetze-im-internet.de/bfsg/anlage_3.html' },
   acm: {
@@ -754,7 +756,7 @@ export const PAGES = {
 <li><strong>Seien Sie genau.</strong> Behaupten Sie keine volle Barrierefreiheit ohne Prüfung. Teilweise, mit Liste, ist in Ordnung.</li>
 <li><strong>Datieren Sie sie</strong> und prüfen Sie sie bei jeder Änderung der Seite erneut.</li>
 <li>Nennen Sie die genutzten <strong>Ausnahmen</strong> (alte Dokumente und Medien vor dem 28. Juni 2025, Inhalte Dritter, Archive, Karten) wie in ${src('bfsg1', 'BFSG § 1 Abs. 4')} und von der ${src('acm', 'ACM')} beschrieben.</li>
-<li>Berufen Sie sich auf „grundlegende Veränderung“ oder „unverhältnismäßige Belastung“, dokumentieren Sie die Beurteilung und informieren Sie die Behörde (${src('bfsg14', 'BFSG § 14 Abs. 4')}; ${src('bfsg28', '§ 28 Abs. 3')}).</li>
+<li>Berufen Sie sich auf „grundlegende Veränderung“ oder „unverhältnismäßige Belastung“, dokumentieren Sie die Beurteilung und informieren Sie die Behörde (${src('bfsg16', 'BFSG § 16')}; ${src('bfsg17', '§ 17')}; ${src('bfsgA4', 'Anlage 4')}).</li>
 </ul>
 <p><a class="button" href="../">Meine Erklärung erstellen</a></p>
 <p class="note">Keine Rechtsberatung. Siehe <a href="../sources/">Quellen</a>.</p>`,

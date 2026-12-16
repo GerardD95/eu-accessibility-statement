@@ -1,0 +1,8 @@
+{
+  "_note": "Paid EAA Accessibility Kit. The box only renders when enabled=true and checkoutUrl starts with https://. The generator stays free.",
+  "enabled": true,
+  "provider": "gumroad",
+  "checkoutUrl": "https://draadjer.gumroad.com/l/eaa-accessibility-kit",
+  "price": "€ 24",
+  "product": "EAA Accessibility Kit"
+}

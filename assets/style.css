@@ -678,3 +678,15 @@ form>fieldset.step>legend{position:relative}
 .next{border-color:#1a7f37}
 .stamp{top:-1.1rem}
 @media (max-width:40rem){.stamp{top:-1.3rem;right:.5rem}.sheet{margin-top:1.8rem}}
+
+/* Paid kit box (config/payment.json) */
+.kit {
+  border: 2px solid var(--ink);
+  border-top: 8px solid var(--green);
+  background: var(--paper-2);
+  padding: 1rem 1.2rem;
+  margin: 2.5rem 0 1.5rem;
+  max-width: 46rem;
+}
+.kit h2 { margin-top: 0; }
+.kit .kit-meta { color: var(--muted); font-size: 0.95rem; }

@@ -12,6 +12,24 @@ export const SITE = (process.env.SITE ?? 'https://gerardd95.github.io').replace(
 export const INDEXNOW_KEY = '7460742b1ea4c0f18c94b217ff5e8187';
 const ORIGIN = SITE + BASE;
 const REPO = 'https://github.com/GerardD95/eu-accessibility-statement';
+// Paid kit box: only rendered when config/payment.json has enabled=true and an https checkout URL. The generator stays free.
+const PAY = JSON.parse(readFileSync(join(ROOT, 'config/payment.json'), 'utf8'));
+const KIT = {
+  en: { h: 'Make your statement true, and keep it true', p: 'The statement is free. To find out what to write under “known problems”, the EAA Accessibility Kit gives you a self-check of all 50 WCAG 2.1 A/AA criteria in plain words, an issue plan that fills the statement, and Word templates for complaints, the disproportionate-burden assessment and new content.', langs: 'Excel, Google Sheets or LibreOffice. Dutch, German and English versions in one download.', cta: 'Get the kit', note: 'One-off payment through Gumroad. Not legal advice, not an audit.' },
+  nl: { h: 'Maak uw verklaring waar, en houd haar waar', p: 'De verklaring is gratis. Wilt u weten wat u bij “bekende problemen” zet? De EAA Accessibility Kit geeft u een zelfcontrole van alle 50 WCAG 2.1 A/AA-criteria in gewone taal, een plan voor problemen dat de verklaring vult, en Word-sjablonen voor klachten, de beoordeling van onevenredige last en nieuwe content.', langs: 'Excel, Google Sheets of LibreOffice. Nederlandse, Duitse en Engelse versie in één download.', cta: 'Bekijk de kit', note: 'Eenmalige betaling via Gumroad. Geen juridisch advies, geen audit.' },
+  de: { h: 'Machen Sie Ihre Erklärung wahr – und halten Sie sie aktuell', p: 'Die Erklärung ist kostenlos. Was unter „bekannte Probleme“ gehört, finden Sie mit dem EAA Accessibility Kit heraus: Selbstprüfung aller 50 WCAG-2.1-Kriterien (A/AA) in verständlichen Worten, ein Maßnahmenplan, der die Erklärung füllt, und Word-Vorlagen für Beschwerden, die Beurteilung der unverhältnismäßigen Belastung und neue Inhalte.', langs: 'Excel, Google Sheets oder LibreOffice. Deutsche, niederländische und englische Fassung in einem Download.', cta: 'Zum Kit', note: 'Einmalzahlung über Gumroad. Keine Rechtsberatung, kein Audit.' },
+};
+function kitBox(lang) {
+  if (!PAY.enabled || !/^https:\/\//.test(PAY.checkoutUrl || '')) return '';
+  const k = KIT[lang];
+  return `<aside class="kit" aria-labelledby="kit-h-${lang}">
+<h2 id="kit-h-${lang}">${esc(k.h)}</h2>
+<p>${esc(k.p)}</p>
+<p class="kit-meta">${esc(k.langs)}</p>
+<p><a class="button" href="${esc(PAY.checkoutUrl)}" rel="noopener">${esc(k.cta)} · ${esc(PAY.price)}</a></p>
+<p class="kit-meta">${esc(k.note)}</p>
+</aside>`;
+}
 
 const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -218,6 +236,7 @@ ${field('date', f.date, '<input type="date" id="date" name="date">')}
 <div class="checklist"><h3>${esc(ui.out.checklist)}</h3><p>${esc(ui.out.placeEx)}</p><ul>${ui.out.checks.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>
 </section>
 </div>
+${kitBox(lang)}
 <div class="mbar"><a class="button" href="#out-h">${esc(x.view)}</a><span id="needs-m" aria-hidden="true"></span></div>
 </main>
 <script type="module" src="${BASE}/assets/app.js"></script>`;
@@ -295,7 +314,7 @@ export function build() {
       const html =
         head({ lang, key, title: `${p.title} | ${ui.short}`, desc: p.desc, ld }) +
         '\n' + header(lang, key) +
-        `\n<main id="main" class="wrap"><div class="prose"><h1>${esc(p.h1)}</h1>\n${quiz}</div></main>` +
+        `\n<main id="main" class="wrap"><div class="prose"><h1>${esc(p.h1)}</h1>\n${quiz}${key === 'sources' ? '' : kitBox(lang)}</div></main>` +
         (key === 'applies' ? `\n<script type="module" src="${BASE}/assets/app.js"></script>` : '') +
         '\n' + footer(lang);
       write(`${lang}/${SLUG[key]}index.html`, html);
