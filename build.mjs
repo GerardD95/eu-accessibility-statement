@@ -113,6 +113,7 @@ function footer(lang) {
 <p>${esc(ui.footer.notAdvice)}</p>
 <p><a href="${path(lang, 'sources')}">${esc(ui.nav.sources)}</a> · <a href="${path(lang, 'a11y')}">${esc(ui.nav.a11y)}</a></p>
 </div></footer>
+<script src="${BASE}/assets/count.js" data-key="eu-accessibility-statement" defer></script>
 </body>
 </html>
 `;
@@ -256,6 +257,7 @@ export function build() {
   copyFileSync(join(ROOT, 'src/statement.js'), join(OUT, 'assets/statement.js'));
   copyFileSync(join(ROOT, 'assets/root.js'), join(OUT, 'assets/root.js'));
   copyFileSync(join(ROOT, 'assets/favicon.svg'), join(OUT, 'assets/favicon.svg'));
+  copyFileSync(join(ROOT, 'assets/count.js'), join(OUT, 'assets/count.js'));
 
   for (const lang of LANGS) {
     const ui = UI[lang];
@@ -386,6 +388,7 @@ ${alts}
 </main>
 <footer><div class="wrap"><p>Not legal advice · Geen juridisch advies · Keine Rechtsberatung.</p><p><a href="${REPO}" rel="noopener">Source code</a></p></div></footer>
 <script src="${BASE}/assets/root.js" defer></script>
+<script src="${BASE}/assets/count.js" data-key="eu-accessibility-statement" defer></script>
 </body>
 </html>
 `,

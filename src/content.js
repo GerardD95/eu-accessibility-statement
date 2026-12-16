@@ -162,7 +162,7 @@ export const UI = {
         'Review it whenever your site changes, and at least once a year.',
       ],
     },
-    privacy: 'No account, no tracking, no ads. Everything you type stays in this page.',
+    privacy: 'No account, no cookies, no ads, only an anonymous visit counter. Everything you type stays in this page.',
     footer: {
       by: 'Free and open source.',
       notAdvice:
@@ -303,7 +303,7 @@ export const UI = {
         'Bekijk hem opnieuw bij elke wijziging van uw site, en minstens een keer per jaar.',
       ],
     },
-    privacy: 'Geen account, geen tracking, geen advertenties. Alles wat u typt blijft op deze pagina.',
+    privacy: 'Geen account, geen cookies, geen advertenties, alleen een anonieme bezoekersteller. Alles wat u typt blijft op deze pagina.',
     footer: {
       by: 'Gratis en open source.',
       notAdvice: 'Geen juridisch advies. Gecontroleerd aan de bronnen op de pagina Bronnen op 13 december 2026; wetten veranderen.',
@@ -443,7 +443,7 @@ export const UI = {
         'Prüfen Sie sie bei jeder Änderung Ihrer Seite erneut, mindestens einmal im Jahr.',
       ],
     },
-    privacy: 'Kein Konto, kein Tracking, keine Werbung. Alles, was Sie eingeben, bleibt auf dieser Seite.',
+    privacy: 'Kein Konto, keine Cookies, keine Werbung, nur ein anonymer Besuchszähler. Alles, was Sie eingeben, bleibt auf dieser Seite.',
     footer: {
       by: 'Kostenlos und Open Source.',
       notAdvice: 'Keine Rechtsberatung. Am 13. Dezember 2026 anhand der Quellen auf der Seite Quellen geprüft; Gesetze ändern sich.',
